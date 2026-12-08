@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Financial Goal</title>
+
+    <style>
+
+        body{
+            font-family:'Segoe UI',sans-serif;
+            background:linear-gradient(135deg,#0f766e,#14b8a6);
+            min-height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            margin:0;
+        }
+
+        .card{
+            background:white;
+            width:550px;
+            padding:30px;
+            border-radius:15px;
+            box-shadow:0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        h1{
+            color:#0f766e;
+            text-align:center;
+            margin-bottom:25px;
+        }
+
+        label{
+            display:block;
+            margin-bottom:8px;
+            font-weight:bold;
+        }
+
+        input,
+        select{
+            width:100%;
+            padding:12px;
+            margin-bottom:20px;
+            border:1px solid #ccc;
+            border-radius:8px;
+        }
+
+        .btn{
+            width:100%;
+            border:none;
+            background:#0f766e;
+            color:white;
+            padding:12px;
+            border-radius:8px;
+            cursor:pointer;
+            font-size:16px;
+        }
+
+        .btn:hover{
+            background:#115e59;
+        }
+
+        .back-btn{
+            display:block;
+            text-align:center;
+            margin-top:15px;
+            color:#0f766e;
+            text-decoration:none;
+            font-weight:bold;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+    <h1>Create Financial Goal</h1>
+
+    <form th:action="@{/goals/add}"
+          method="post">
+
+        <label>Goal Name</label>
+
+        <input type="text"
+               name="goalName"
+               placeholder="Emergency Fund"
+               required>
+
+        <label>Target Amount</label>
+
+        <input type="number"
+               step="0.01"
+               min="0"
+               name="targetAmount"
+               required>
+               
+        <label>Current Saved Amount</label>
+
+		<input type="number"
+       		   step="0.01"
+      	 	   min="0"
+       		   name="currentAmount"
+      		   value="0"
+       		   required>
+
+        <label>Goal Type</label>
+
+        <select name="goalType">
+
+            <option value="SHORT_TERM">
+                Short-Term
+            </option>
+
+            <option value="LONG_TERM">
+                Long-Term
+            </option>
+
+        </select>
+
+        <button type="submit"
+                class="btn">
+
+            Save Goal
+
+        </button>
+
+    </form>
+
+    <a href="/dashboard"
+       class="back-btn">
+
+        Back to Dashboard
+
+    </a>
+
+</div>
+
+</body>
+
+</html>

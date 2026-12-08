@@ -1,0 +1,172 @@
+`<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Budgeting App</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0f766e, #14b8a6);
+        }
+
+        /* Navigation */
+        .navbar {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            padding: 20px 40px;
+        }
+
+        .navbar a {
+            text-decoration: none;
+            color: white;
+            margin-left: 15px;
+            padding: 10px 20px;
+            border: 1px solid white;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+        .navbar a:hover {
+            background-color: white;
+            color: #0f766e;
+        }
+
+        /* Main Content */
+        .main-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: calc(100vh - 80px);
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            width: 100%;
+            max-width: 850px;
+            padding: 50px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            color: #0f766e;
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+        }
+
+        .features {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .feature {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .feature h3 {
+            color: #0f766e;
+            margin-bottom: 10px;
+        }
+
+        .feature p {
+            color: #666;
+        }
+
+        .start-btn {
+            display: inline-block;
+            background: #0f766e;
+            color: white;
+            text-decoration: none;
+            padding: 15px 35px;
+            border-radius: 10px;
+            font-size: 18px;
+            transition: 0.3s;
+        }
+
+        .start-btn:hover {
+            background: #115e59;
+        }
+
+        @media (max-width: 600px) {
+            .navbar {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            .card {
+                padding: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="/about">About</a>
+        <a href="/login">Register / Login</a>
+        <a href="/help">Help</a>
+    </nav>
+ 
+
+    <div class="main-container">
+        <div class="card">
+
+            <h1>💰 Welcome to the Budgeting App</h1>
+
+            <p class="subtitle">
+                Manage your finances, track expenses, create budgets,
+                and achieve your savings goals with confidence.
+            </p>
+
+            <div class="features">
+
+                <div class="feature">
+                    <h3>📊 Expense Tracking</h3>
+                    <p>Monitor spending and understand where your money goes.</p>
+                </div>
+
+                <div class="feature">
+                    <h3>📅 Budget Planning</h3>
+                    <p>Create monthly budgets and stay on track.</p>
+                </div>
+
+                <div class="feature">
+                    <h3>🎯 Savings Goals</h3>
+                    <p>Set financial goals and measure your progress.</p>
+                </div>
+
+            </div>
+
+            <a href="/register" class="start-btn">Get Started</a>
+
+        </div>
+    </div>
+
+</body>
+</html>`

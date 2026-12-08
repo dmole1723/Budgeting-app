@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Budgeting App - Email Verified</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #1b5e20, #2e7d32);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .card {
+            background: white;
+            width: 500px;
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+        }
+
+        .success-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            color: #2e7d32;
+            margin-bottom: 15px;
+        }
+
+        .message {
+            color: #555;
+            font-size: 18px;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .button-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: 0.3s ease;
+        }
+
+        .login-btn {
+            background-color: #2e7d32;
+            color: white;
+        }
+
+        .login-btn:hover {
+            background-color: #1b5e20;
+        }
+
+        .home-btn {
+            background-color: #e8f5e9;
+            color: #2e7d32;
+            border: 1px solid #2e7d32;
+        }
+
+        .home-btn:hover {
+            background-color: #c8e6c9;
+        }
+
+        .app-name {
+            margin-top: 25px;
+            color: #777;
+            font-size: 14px;
+        }
+        
+        .welcome-banner {
+   			background-color: #e8f5e9;
+   		 	color: #1b5e20;
+    		padding: 15px;
+    		border-radius: 8px;
+    		margin-bottom: 20px;
+    		font-size: 20px;
+    		font-weight: bold;
+		}
+
+    </style>
+</head>
+
+<body>
+
+    <div class="card">
+
+        <div class="success-icon">✅</div>
+        
+        <div class="welcome-banner">
+    	Welcome,
+    	<span th:text="${username}">User</span>!
+		</div>
+
+        <h1>Email Verified Successfully!</h1>
+
+        <p class="message">
+            Welcome to <strong>Budgeting App</strong>.<br><br>
+            Your email address has been verified and your account is now active.
+            You can log in and begin managing your finances, tracking expenses,
+            and monitoring your budgeting goals.
+        </p>
+
+        <div class="button-container">
+
+            <a href="/login" class="btn login-btn">
+                Login Now
+            </a>
+
+            <a href="/" class="btn home-btn">
+                Back to Home
+            </a>
+
+        </div>
+
+        <div class="app-name">
+            Budgeting App © 2026
+        </div>
+
+    </div>
+
+</body>
+</html>

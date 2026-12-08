@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Analytics</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+
+        body{
+            font-family:'Segoe UI',sans-serif;
+            background:linear-gradient(135deg,#0f766e,#14b8a6);
+            padding:30px;
+        }
+
+        .card{
+            background:white;
+            padding:30px;
+            border-radius:20px;
+            margin:auto;
+            max-width:1000px;
+            box-shadow:0 4px 20px rgba(0,0,0,0.2);
+        }
+
+        .page-header{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            margin-bottom:35px;
+        }
+
+        h2{
+            color:#0f766e;
+            margin:0;
+        }
+
+        .dashboard-btn{
+            display:inline-block;
+            padding:12px 20px;
+            background:#0f766e;
+            color:white;
+            text-decoration:none;
+            border-radius:10px;
+            font-weight:600;
+            box-shadow:0 4px 12px rgba(0,0,0,0.15);
+            transition:0.3s;
+        }
+
+        .dashboard-btn:hover{
+            background:#115e59;
+            transform:translateY(-2px);
+        }
+
+        .summary{
+            display:flex;
+            justify-content:center;
+            gap:30px;
+            flex-wrap:wrap;
+            margin-bottom:40px;
+        }
+
+        .metric-card{
+            background:#f8fafc;
+            border-radius:15px;
+            padding:20px;
+            min-width:220px;
+            text-align:center;
+            box-shadow:0 2px 10px rgba(0,0,0,0.08);
+        }
+
+        .metric-card h4{
+            color:#6b7280;
+            font-size:15px;
+            letter-spacing:1px;
+            margin-bottom:10px;
+        }
+
+        .metric-card p{
+            font-size:32px;
+            font-weight:bold;
+            margin:0;
+        }
+
+        .income{
+            color:#16a34a;
+        }
+
+        .expense{
+            color:#dc2626;
+        }
+
+        .balance{
+            color:#0f766e;
+        }
+
+        canvas{
+            width:100% !important;
+            max-width:500px;
+            max-height:500px;
+            margin:0 auto;
+            display:block;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+    <div class="page-header">
+
+        <h2>Financial Analytics</h2>
+
+        <a href="/dashboard" class="dashboard-btn">
+            🏠 Back to Dashboard
+        </a>
+
+    </div>
+
+    <div class="summary">
+
+        <div class="metric-card">
+            <h4>INCOME</h4>
+            <p class="income">
+                $<span th:text="${income}">0</span>
+            </p>
+        </div>
+
+        <div class="metric-card">
+            <h4>EXPENSES</h4>
+            <p class="expense">
+                $<span th:text="${expenses}">0</span>
+            </p>
+        </div>
+
+        <div class="metric-card">
+            <h4>BALANCE</h4>
+            <p class="balance">
+                $<span th:text="${balance}">0</span>
+            </p>
+        </div>
+
+    </div>
+
+    <canvas id="incomeExpenseChart"></canvas>
+
+</div>
+
+<script th:inline="javascript">
+
+    const income = [[${income}]];
+    const expenses = [[${expenses}]];
+
+    const ctx =
+        document.getElementById('incomeExpenseChart');
+
+    new Chart(ctx, {
+
+        type: 'doughnut',
+
+        data: {
+            labels: [
+                'Income',
+                'Expenses'
+            ],
+
+            datasets: [{
+                data: [
+                    income,
+                    expenses
+                ],
+
+                backgroundColor: [
+                    '#14b8a6',
+                    '#dc2626'
+                ],
+
+                borderColor: '#ffffff',
+                borderWidth: 4
+            }]
+        },
+
+        options: {
+
+            responsive: true,
+
+            plugins: {
+
+                legend: {
+                    position: 'top'
+                }
+
+            }
+
+        }
+    });
+
+</script>
+
+</body>
+</html>

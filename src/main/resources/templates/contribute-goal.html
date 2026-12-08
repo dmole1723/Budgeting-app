@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Add Money</title>
+
+<style>
+body{
+    font-family:'Segoe UI',sans-serif;
+    background:linear-gradient(135deg,#0f766e,#14b8a6);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.card{
+    background:white;
+    width:450px;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 10px 30px rgba(0,0,0,.2);
+}
+
+h2{
+    color:#0f766e;
+    margin-bottom:20px;
+}
+
+.form-group{
+    margin-bottom:20px;
+}
+
+label{
+    display:block;
+    margin-bottom:5px;
+    font-weight:bold;
+}
+
+input{
+    width:100%;
+    padding:10px;
+    border:1px solid #ddd;
+    border-radius:8px;
+}
+
+.btn{
+    width:140px;
+    height:45px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    box-sizing:border-box;
+
+    text-decoration:none;
+    border:none;
+    border-radius:8px;
+
+    font-size:15px;
+    font-weight:500;
+
+    cursor:pointer;
+}
+
+.button-group{
+    display:flex;
+    gap:12px;
+    align-items:center;
+    margin-top:20px;
+}
+
+
+.btn:hover{
+    background:#115e59;
+}
+
+.cancel-btn{
+    background:#6b7280;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <h2>Add Money To Goal</h2>
+
+    <form th:action="@{/goals/contribute/{id}(id=${goalId})}"
+          method="post">
+
+        <div class="form-group">
+
+            <label>Contribution Amount</label>
+
+            <input type="number"
+                   name="amount"
+                   step="0.01"
+                   min="0.01"
+                   required>
+
+        </div>
+
+        <div class="button-group">
+        
+
+    <button type="submit"
+            class="btn">
+        Add Money
+    </button>
+
+    <a href="/dashboard"
+       class="btn cancel-btn">
+        Cancel
+    </a>
+
+</div>
+
+    </form>
+
+</div>
+
+</body>
+</html>
